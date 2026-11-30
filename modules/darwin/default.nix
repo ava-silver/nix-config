@@ -57,6 +57,7 @@
       "ghostty"
       "linearmouse"
       "zed"
+      "terminal-browser"
       "raycast"
       "eul"
       "anomalyco/tap/hex"
