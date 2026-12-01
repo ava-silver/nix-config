@@ -87,5 +87,6 @@ rex.action({
   end,
 })
 
+rex.bind("cmd+z", "com.superlogical.terminal.write", { data = "\27Z" })
 rex.bind("cmd+w", "close_pane_or_send_back")
 rex.bind("alt+cmd+w", "close_tab_or_send_back")
