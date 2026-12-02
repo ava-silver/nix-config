@@ -109,4 +109,31 @@ in
       )
     ''
   );
+
+  # The diagram skill renders Mermaid with `mmd`. Same idempotent, non-fatal rules.
+  home.activation.mmd = lib.mkIf (host.kind != "droid") (
+    lib.hm.dag.entryAfter [ "pi" ] ''
+      (
+        export PATH=${path}:$PATH
+        mmd="$HOME/${if host.work then "personal-repos" else "repos"}/mmd"
+
+        if [[ ! -d "$mmd/.git" ]]; then
+          $DRY_RUN_CMD mkdir -p "$(dirname "$mmd")"
+          $DRY_RUN_CMD timeout 120 git clone https://github.com/ava-silver/mmd.git "$mmd" \
+            || echo "pi: mmd clone failed; switch again once online" >&2
+        elif [[ -z "$(git -C "$mmd" status --porcelain)" ]]; then
+          $DRY_RUN_CMD timeout 120 git -C "$mmd" pull --ff-only \
+            || echo "pi: mmd pull failed; switch again once online" >&2
+        fi
+        if [[ -d "$mmd/.git" && ! -d "$mmd/node_modules" ]]; then
+          (cd "$mmd" && $DRY_RUN_CMD timeout 300 bun install --ignore-scripts) \
+            || echo "pi: mmd install failed; switch again once online" >&2
+        fi
+        if [[ -d "$mmd/node_modules" && ! -e "$HOME/.bun/bin/mmd" ]]; then
+          (cd "$mmd" && $DRY_RUN_CMD bun link) \
+            || echo "pi: mmd link failed" >&2
+        fi
+      )
+    ''
+  );
 }
