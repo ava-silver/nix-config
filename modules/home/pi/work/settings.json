@@ -13,7 +13,7 @@
     "+grep",
     "+find"
   ],
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "packages": [
     "npm:pi-btw",
     "npm:pi-session-auto-rename",
