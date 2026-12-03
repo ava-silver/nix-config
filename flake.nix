@@ -62,6 +62,12 @@
           user = "ava";
         };
         phone.kind = "droid";
+        # Datadog Workspace (devcontainer from ddoghq/datadog-nix); Home Manager only.
+        workspace = {
+          kind = "home";
+          user = "bits";
+          work = true;
+        };
       };
 
       fonts = {
@@ -123,6 +129,17 @@
               { home-manager.extraSpecialArgs = args; }
             ];
           };
+
+        home =
+          host: args:
+          home-manager.lib.homeManagerConfiguration {
+            pkgs = import nixpkgs {
+              system = "aarch64-linux";
+              inherit overlays;
+            };
+            extraSpecialArgs = args;
+            modules = [ ./hosts/${host.name} ];
+          };
       };
 
       mkHost =
@@ -144,5 +161,6 @@
       darwinConfigurations = builtins.mapAttrs mkHost (ofKind "darwin");
       nixosConfigurations = builtins.mapAttrs mkHost (ofKind "nixos");
       nixOnDroidConfigurations = builtins.mapAttrs mkHost (ofKind "droid");
+      homeConfigurations = builtins.mapAttrs mkHost (ofKind "home");
     };
 }

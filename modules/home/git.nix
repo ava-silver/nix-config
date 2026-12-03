@@ -6,7 +6,8 @@
   ...
 }:
 {
-  programs.git.maintenance = lib.mkIf host.work {
+  # Workspaces have no systemd user session to run the maintenance timers.
+  programs.git.maintenance = lib.mkIf (host.work && host.kind != "home") {
     enable = true;
     repositories = [ "${config.home.homeDirectory}/go/src/github.com/DataDog/dd-source" ];
   };
@@ -84,7 +85,8 @@
       skipHash = false;
     };
 
-    settings.url = lib.mkIf host.work {
+    # Workspaces only have SSH keys while you're connected, so background jobs need HTTPS.
+    settings.url = lib.mkIf (host.work && host.kind != "home") {
       "git@github.com:" = {
         insteadOf = [
           "https://github.com/"

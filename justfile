@@ -3,10 +3,10 @@ user := `whoami`
 
 droid := path_exists("/data/data/com.termux.nix")
 
-host := if droid == "true" { "phone" } else if user == "ava.silver" { "work" } else if os == "Linux" { `hostname` } else { "slate" }
+host := if droid == "true" { "phone" } else if user == "ava.silver" { "work" } else if user == "bits" { "workspace" } else if os == "Linux" { `hostname` } else { "slate" }
 
 # nh has no Nix-on-Droid support.
-_switch := if droid == "true" { "nix-on-droid switch --flake .#" + host } else if os == "Linux" { "nh os switch -H " + host + " ." } else { "nh darwin switch -H " + host + " ." }
+_switch := if droid == "true" { "nix-on-droid switch --flake .#" + host } else if host == "workspace" { "home-manager switch --flake .#" + host } else if os == "Linux" { "nh os switch -H " + host + " ." } else { "nh darwin switch -H " + host + " ." }
 
 switch: && _hooks _restart-apps
     {{ _switch }}
@@ -19,7 +19,7 @@ _hooks:
 _restart-apps:
     @[ "{{ os }}" != Darwin ] || ! pgrep -qx Raycast || { pkill -x Raycast; sleep 1; open -a Raycast; }
 
-attr := if droid == "true" { "nixOnDroidConfigurations." + host + ".activationPackage" } else if os == "Linux" { "nixosConfigurations." + host + ".config.system.build.toplevel" } else { "darwinConfigurations." + host + ".system" }
+attr := if droid == "true" { "nixOnDroidConfigurations." + host + ".activationPackage" } else if host == "workspace" { "homeConfigurations." + host + ".activationPackage" } else if os == "Linux" { "nixosConfigurations." + host + ".config.system.build.toplevel" } else { "darwinConfigurations." + host + ".system" }
 
 others := `jq -r '.nodes.root.inputs | keys - ["nixpkgs"] | join(" ")' flake.lock`
 

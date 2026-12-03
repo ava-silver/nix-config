@@ -65,6 +65,11 @@ in
   config = {
     home.stateVersion = "25.05";
 
-    home.packages = pkgsFrom ./bin ++ lib.optionals host.work (pkgsFrom ./bin/work);
+    # Workspaces have a plain sudo; the wrapper needs the macOS Privileges app.
+    home.packages =
+      pkgsFrom ./bin
+      ++ lib.optionals host.work (
+        lib.filter (p: host.kind != "home" || p.name != "sudo") (pkgsFrom ./bin/work)
+      );
   };
 }
