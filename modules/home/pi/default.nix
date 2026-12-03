@@ -55,10 +55,14 @@ in
       export PATH=${path}:$PATH
       agent="$HOME/.pi/agent"
 
+      # Cloned in place because installers can pre-populate the directory (Workspaces ships Pi there).
       if [[ ! -d "$agent/.git" ]]; then
-        $DRY_RUN_CMD timeout 120 git clone \
-          https://github.com/ava-silver/pi-config.git "$agent" \
-          || echo "pi: pi-config clone failed; switch again once online" >&2
+        ( $DRY_RUN_CMD mkdir -p "$agent" \
+          && $DRY_RUN_CMD git -C "$agent" init -q \
+          && $DRY_RUN_CMD git -C "$agent" remote add origin https://github.com/ava-silver/pi-config.git \
+          && $DRY_RUN_CMD timeout 120 git -C "$agent" fetch -q origin main \
+          && $DRY_RUN_CMD git -C "$agent" checkout -q -f -B main --track origin/main ) \
+          || { $DRY_RUN_CMD rm -rf "$agent/.git"; echo "pi: pi-config clone failed; switch again once online" >&2; }
       elif [[ -z "$(git -C "$agent" status --porcelain)" ]]; then
         $DRY_RUN_CMD timeout 120 git -C "$agent" pull --ff-only \
           || echo "pi: pi-config pull failed; switch again once online" >&2
