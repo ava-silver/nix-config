@@ -27,6 +27,13 @@
   };
 
   nixpkgs.config.allowUnfree = true;
+
+  programs.nh.clean = {
+    enable = true;
+    extraArgs = "--keep 5 --keep-since 7d";
+  };
+  nix.optimise.automatic = true;
+
   system.stateVersion = "25.05";
   services.openssh.enable = true;
 

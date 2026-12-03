@@ -20,19 +20,7 @@ in
     localFonts
   ];
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  programs.nh = {
-    enable = true;
-    clean = {
-      enable = true;
-      extraArgs = "--keep 5 --keep-since 7d";
-    };
-  };
-  nix.optimise.automatic = true;
+  programs.nh.enable = true;
 
   environment.systemPackages =
     import ./cli-packages.nix { inherit pkgs host; } ++ lib.optionals (!host.work) [ pkgs.qbittorrent ];

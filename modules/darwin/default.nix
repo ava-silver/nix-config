@@ -14,14 +14,7 @@
 
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "discord";
 
-  # Daily rather than the weekly default, so --keep-since 7d really means about 7 days.
-  programs.nh.clean.interval = {
-    Hour = 3;
-    Minute = 15;
-  };
-
-  # Drops the default root channels entry, which doesn't exist on a flake-only setup and makes Lix warn.
-  nix.nixPath = lib.mkForce [ "nixpkgs=flake:nixpkgs" ];
+  determinateNix.enable = true;
 
   security.pam.services.sudo_local.touchIdAuth = true;
 

@@ -28,10 +28,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    lix-module = {
-      url = "git+https://git.lix.systems/lix-project/nixos-module";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No nixpkgs follows: it would miss the FlakeHub cache for Determinate Nix.
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
   };
 
   outputs =
@@ -41,7 +39,7 @@
       home-manager,
       nix-on-droid,
       nix-bun,
-      lix-module,
+      determinate,
       ...
     }:
     let
@@ -78,7 +76,6 @@
         );
 
       overlays = [ nix-bun.overlays.default ];
-      lixOverlay = lix-module.overlays.lixFromNixpkgs;
 
       builders = {
         darwin =
@@ -89,8 +86,9 @@
             modules = [
               ./hosts/${host.name}
               ./modules/darwin
+              determinate.darwinModules.default
               home-manager.darwinModules.home-manager
-              { nixpkgs.overlays = overlays ++ [ lixOverlay ]; }
+              { nixpkgs.overlays = overlays; }
               { home-manager.extraSpecialArgs = args; }
             ];
           };
@@ -103,15 +101,15 @@
             modules = [
               ./hosts/${host.name}
               ./modules/nixos
+              determinate.nixosModules.default
               home-manager.nixosModules.home-manager
-              { nixpkgs.overlays = overlays ++ [ lixOverlay ]; }
+              { nixpkgs.overlays = overlays; }
               { home-manager.extraSpecialArgs = args; }
             ];
           };
 
         # nix-on-droid rejects nixpkgs.overlays when given a pkgs, so overlays apply at import.
-        # No Lix: under proot, Lix 2.96 fails every local build (stat of
-        # /proc/sys/user/max_user_namespaces returns EACCES), which breaks `nix-on-droid switch`.
+        # Plain Nix: Determinate has no Android support.
         droid =
           host: args:
           nix-on-droid.lib.nixOnDroidConfiguration {
