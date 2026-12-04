@@ -77,7 +77,8 @@ in
         $DRY_RUN_CMD ln -sfn "${config.thisRepoDir}/modules/home/pi/${profile}/pi-session-auto-rename.json" "$agent/extensions/pi-session-auto-rename.json"
       fi
 
-      if [[ -d "$agent/.git" && ! -d "$agent/extensions/node_modules" ]]; then
+      # Runs every switch so a pulled version bump installs; bun is a no-op when the lockfile matches.
+      if [[ -d "$agent/.git" ]]; then
         $DRY_RUN_CMD timeout 300 bash "$agent/setup.sh" \
           || echo "pi: pi-config setup failed; switch again once online" >&2
       fi
