@@ -16,6 +16,24 @@
 
   determinateNix.enable = true;
 
+  # Rex has no Homebrew cask, so install the stable app once; Sparkle updates it after that.
+  # Owned by the user so Sparkle can replace it. Non-fatal: if offline, switch again once connected.
+  system.activationScripts.postActivation.text = ''
+    if [ ! -d /Applications/Rex.app ]; then
+      echo "installing Rex..."
+      tmp=$(mktemp -d)
+      if /usr/bin/curl -fsSL --max-time 300 -o "$tmp/rex.dmg" \
+          https://blob.superlogical.com/download/rex-app/stable/latest.dmg \
+        && /usr/bin/hdiutil attach -quiet -nobrowse -readonly -mountpoint "$tmp/mnt" "$tmp/rex.dmg"; then
+        cp -R "$tmp/mnt/Rex.app" /Applications/ && chown -R ${host.user} /Applications/Rex.app
+        /usr/bin/hdiutil detach -quiet "$tmp/mnt"
+      else
+        echo "Rex install failed; switch again once online" >&2
+      fi
+      rm -rf "$tmp"
+    fi
+  '';
+
   security.pam.services.sudo_local.touchIdAuth = true;
 
   system.defaults = {
