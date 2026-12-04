@@ -25,7 +25,10 @@ let
     "$HOME/.local/bin"
     "$HOME/.bun/bin"
     "$HOME/.cargo/bin"
-  ];
+  ]
+  # dogbrew's init only runs in login and interactive shells, but GUI apps run ssh ProxyCommands
+  # such as `workspaces resume-if-paused` through a plain `zsh -c`.
+  ++ lib.optional host.work "/opt/dogbrew/bin";
 in
 {
   programs.zsh = {
