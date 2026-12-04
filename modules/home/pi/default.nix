@@ -43,6 +43,10 @@ in
     source = config.lib.file.mkOutOfStoreSymlink "${config.thisRepoDir}/modules/home/pi/work/dd-AGENTS.md";
   };
 
+  home.file."AGENTS.md" = lib.mkIf (host.work && host.kind == "home") {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.thisRepoDir}/modules/home/pi/work/workspace-AGENTS.md";
+  };
+
   # Makes `pi update` bump the pinned version and rebuild the binary.
   home.sessionVariables = {
     PI_SELF_UPDATE_COMMAND = "${piInstall}/bin/pi-install {version}";

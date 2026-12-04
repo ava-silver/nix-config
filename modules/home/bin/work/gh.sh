@@ -3,10 +3,10 @@
 # Shadows gh on PATH, so it calls the real binary by absolute path to avoid recursion.
 GH=@gh@/bin/gh
 if [[ -z "${GH_TOKEN:-}${GITHUB_TOKEN:-}" && "${1:-}" != "auth" ]]; then
-  url=$(git remote get-url origin 2>/dev/null)
+  url=$(git remote get-url origin 2>/dev/null || printf '%s' "$*")
   case "$url" in
-    *ddoghq*) user=ava-silver_ddog ;;
-    *)        user=ava-silver ;;
+    *ddoghq*|*ava-silver_ddog*) user=ava-silver_ddog ;;
+    *)                          user=ava-silver ;;
   esac
   token=$("$GH" auth token --user "$user" 2>/dev/null)
   [[ -n "$token" ]] && export GH_TOKEN="$token"
