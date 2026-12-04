@@ -15,6 +15,10 @@
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "discord";
 
   determinateNix.enable = true;
+  # The Determinate installer writes this file, and nix-darwin aborts rather than overwrite it.
+  system.activationScripts.preActivation.text = ''
+    [ -L /etc/nix/nix.custom.conf ] || rm -f /etc/nix/nix.custom.conf
+  '';
 
   # Rex has no Homebrew cask, so install the stable app once; Sparkle updates it after that.
   # Owned by the user so Sparkle can replace it. Non-fatal: if offline, switch again once connected.
