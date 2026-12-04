@@ -7,7 +7,6 @@
   imports = [
     inputs.nixcord.homeModules.nixcord
     ./ghostty
-    ./herdr-app
     ./hex
     ./rex
     ./zed
