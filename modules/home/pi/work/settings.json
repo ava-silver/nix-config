@@ -36,11 +36,11 @@
     "anthropic/claude-opus-5-5",
     "anthropic/claude-sonnet-5-5",
     "baseten/deepseek-v4-1-flash-1017",
-    "openai-codex/gpt-6-luna",
-    "openai-codex/gpt-6-astra",
+    "openai/gpt-6-luna",
+    "openai/gpt-6-astra",
+    "openai/gpt-6.1-sol",
     "google/gemini-4-neon",
-    "google/gemini-4-carbon",
-    "openai-codex/gpt-6.1-sol"
+    "google/gemini-4-carbon"
   ],
   "collapseChangelog": true,
   "compaction": {
