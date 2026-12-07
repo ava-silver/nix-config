@@ -1,7 +1,6 @@
 font-family = @mono@
-font-size = 18
+font-size = 13.5
 font-feature = -calt, -liga, -dlig
-adjust-cell-width = -10%
 
 background = #1a1a1a
 foreground = #b3b3b3

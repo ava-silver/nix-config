@@ -3,6 +3,7 @@
   lib,
   pkgs,
   host,
+  fonts,
   ...
 }:
 let
@@ -34,6 +35,16 @@ in
         -data "$(${pkgs.jq}/bin/jq -c . "$theme" | ${pkgs.xxd}/bin/xxd -p | tr -d '\n')"
       run /usr/bin/defaults write com.superlogical.rex Workspace.darkThemeID \
         -string "$(${pkgs.jq}/bin/jq -r '.[0].id' "$theme")"
+    ''
+  );
+
+  # Match Ghostty; the Nerd Font variant matters because it replaces glyphs like ♥ with outlined icons.
+  home.activation.rexFont = lib.mkIf isDarwin (
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run /usr/bin/defaults write com.superlogical.rex Workspace.terminalFontName -string "${fonts.mono}"
+      run /usr/bin/defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 13.5
+      run /usr/bin/defaults write com.superlogical.rex Workspace.terminalCharacterSpacing -string "0.0%"
+      run /usr/bin/defaults write com.superlogical.rex Workspace.terminalAllowsLigatures -bool false
     ''
   );
 }
