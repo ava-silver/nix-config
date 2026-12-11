@@ -5,14 +5,11 @@
   "warnings": {
     "anthropicExtraUsage": false
   },
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.9.1",
   "theme": "catppuccin-frappe",
   "defaultThinkingLevel": "high",
   "quietStartup": true,
-  "defaultTools": [
-    "+grep",
-    "+find"
-  ],
+  "defaultTools": ["+grep", "+find"],
   "hideThinkingBlock": false,
   "packages": [
     "npm:pi-btw",
@@ -43,6 +40,7 @@
     "google/gemini-4-carbon"
   ],
   "collapseChangelog": true,
+  "radiusIntroShown": true,
   "compaction": {
     "enabled": true
   },
@@ -52,7 +50,8 @@
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"project\"}": "0.48.0",
     "{\"source\":\"npm:visual-explainer\",\"scope\":\"project\"}": "0.15.0",
     "{\"source\":\"npm:pi-messenger\",\"scope\":\"project\"}": "0.15.2",
-    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"project\"}": "0.22.0"
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"project\"}": "0.22.0",
+    "{\"source\":\"~/go/src/github.com/DataDog/datadog-pi-packages/packages/cost-router\",\"scope\":\"user\"}": "0.1.0"
   },
   "notices": {
     "cacheMisses": true,

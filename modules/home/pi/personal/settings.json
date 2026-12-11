@@ -9,6 +9,7 @@
   "theme": "catppuccin-frappe",
   "defaultThinkingLevel": "medium",
   "quietStartup": true,
+  "radiusIntroShown": true,
   "defaultTools": [
     "+grep",
     "+find"
