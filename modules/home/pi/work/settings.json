@@ -5,12 +5,15 @@
   "warnings": {
     "anthropicExtraUsage": false
   },
-  "lastChangelogVersion": "1.9.1",
+  "lastChangelogVersion": "1.10.0",
   "theme": "catppuccin-frappe",
   "defaultThinkingLevel": "high",
   "quietStartup": true,
-  "defaultTools": ["+grep", "+find"],
-  "hideThinkingBlock": false,
+  "defaultTools": [
+    "+grep",
+    "+find"
+  ],
+  "hideThinkingBlock": true,
   "packages": [
     "npm:pi-btw",
     "npm:pi-session-auto-rename",

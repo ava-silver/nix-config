@@ -15,9 +15,9 @@ switch: && _hooks _restart-apps
 _hooks:
     @[ -e "$(git rev-parse --git-path hooks/pre-commit)" ] || prek install --force
 
-# Raycast keeps a stale index after its cask updates. Relaunch it only if it was running.
+# Raycast keeps a stale index after its cask updates. Relaunch it only if it was running, then send Escape because it launches with the search bar open.
 _restart-apps:
-    @[ "{{ os }}" != Darwin ] || ! pgrep -qx Raycast || { pkill -x Raycast; sleep 1; open -a Raycast; }
+    @[ "{{ os }}" != Darwin ] || ! pgrep -qx Raycast || { pkill -x Raycast; sleep 1; open -a Raycast; sleep 1; osascript -l JavaScript -e 'ObjC.import("AppKit"); ObjC.import("CoreGraphics"); var pid = $.NSRunningApplication.runningApplicationsWithBundleIdentifier("com.raycast.macos").objectAtIndex(0).processIdentifier; [true, false].forEach(function (down) { $.CGEventPostToPid(pid, $.CGEventCreateKeyboardEvent($(), 53, down)); });'; }
 
 attr := if droid == "true" { "nixOnDroidConfigurations." + host + ".activationPackage" } else if host == "workspace" { "homeConfigurations." + host + ".activationPackage" } else if os == "Linux" { "nixosConfigurations." + host + ".config.system.build.toplevel" } else { "darwinConfigurations." + host + ".system" }
 
