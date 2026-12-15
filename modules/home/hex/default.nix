@@ -48,6 +48,7 @@ in
 
   programs.hex = lib.mkIf (!isDarwin) {
     enable = true;
+    package = pkgs.callPackage ./package.nix { };
     autostart = true;
     installModel = true;
     # Modifier-only shortcuts aren't supported on Linux, so dictation_hotkey keeps Hex's default.
