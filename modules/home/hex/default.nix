@@ -14,7 +14,6 @@ let
     else
       lib.getExe config.programs.hex.package;
   hexSettings = lib.importJSON ./settings.json;
-  hexVocabulary = lib.importJSON ./vocabulary.json;
 in
 {
   imports = [ inputs.hex.homeManagerModules.hex ];
@@ -29,22 +28,15 @@ in
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run ${hex} settings apply ${
         (pkgs.formats.json { }).generate "hex-settings.json" (
-          hexSettings // { dictation_hotkey = "right-command"; }
+          hexSettings
+          // {
+            dictation_hotkey = "right-command";
+            "transcription.model" = "cohere_transcribe_2";
+          }
         )
       }
     ''
   );
-
-  # Hex's CLI edits the vocabulary only in a running Hex; adding is idempotent and merges spellings.
-  home.activation.hexVocabulary = lib.hm.dag.entryAfter [ "hexSettings" ] ''
-    ${lib.optionalString (!isDarwin) "export HEX_APPLICATION_SUPPORT_DIR=${config.xdg.dataHome}/hex"}
-    ${lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (term: soundsLike: ''
-        run ${hex} vocabulary add ${lib.escapeShellArg term} --sounds-like ${lib.escapeShellArg (lib.concatStringsSep "," soundsLike)} \
-          || warnEcho "Hex vocabulary: couldn't add ${term}; start Hex and switch again."
-      '') hexVocabulary
-    )}
-  '';
 
   programs.hex = lib.mkIf (!isDarwin) {
     enable = true;
@@ -52,7 +44,7 @@ in
     autostart = true;
     installModel = true;
     # Modifier-only shortcuts aren't supported on Linux, so dictation_hotkey keeps Hex's default.
-    model = "parakeet_unified_en";
+    model = "cohere_transcribe_2";
     language = "en";
     settings = hexSettings;
   };
