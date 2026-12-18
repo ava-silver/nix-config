@@ -20,6 +20,7 @@
     "aws-vault"
     "tfenv"
     "kubectx"
+    "temporal"
     "atlassian/acli/acli"
     "azure/functions/azure-functions-core-tools@4"
   ];
