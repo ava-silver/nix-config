@@ -6,10 +6,13 @@
   users.users.${host.user}.home = "/Users/${host.user}";
   home-manager = {
     useGlobalPkgs = true;
-    users.${host.user}.imports = [
-      ../home
-      ../home/desktop.nix
-    ];
+    users.${host.user} = {
+      imports = [
+        ../home
+        ../home/desktop.nix
+      ];
+      home.sessionVariables.DOCKER_HOST = "unix:///Users/${host.user}/.colima/default/docker.sock";
+    };
   };
 
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "discord";
