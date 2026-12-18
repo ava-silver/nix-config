@@ -43,6 +43,26 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # Weekly prune of Colima's Docker: unused images, stopped containers, networks, and build cache older than 7 days. Volumes are kept.
+  launchd.user.agents.colima-prune = {
+    environment.DOCKER_HOST = "unix:///Users/${host.user}/.colima/default/docker.sock";
+    script = ''
+      /opt/homebrew/bin/docker info >/dev/null 2>&1 || exit 0
+      /opt/homebrew/bin/docker system prune -af --filter until=168h
+    '';
+    serviceConfig = {
+      StartCalendarInterval = [
+        {
+          Weekday = 1;
+          Hour = 10;
+          Minute = 0;
+        }
+      ];
+      StandardOutPath = "/tmp/colima-prune.log";
+      StandardErrorPath = "/tmp/colima-prune.log";
+    };
+  };
+
   system.defaults = {
     dock.autohide = true;
     dock.autohide-delay = 0.0;
