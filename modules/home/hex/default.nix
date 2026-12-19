@@ -28,11 +28,7 @@ in
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run ${hex} settings apply ${
         (pkgs.formats.json { }).generate "hex-settings.json" (
-          hexSettings
-          // {
-            dictation_hotkey = "right-command";
-            "transcription.model" = "cohere_transcribe_2";
-          }
+          hexSettings // { dictation_hotkey = "right-command"; }
         )
       }
     ''
@@ -42,9 +38,7 @@ in
     enable = true;
     package = pkgs.callPackage ./package.nix { };
     autostart = true;
-    installModel = true;
     # Modifier-only shortcuts aren't supported on Linux, so dictation_hotkey keeps Hex's default.
-    model = "cohere_transcribe_2";
     language = "en";
     settings = hexSettings;
   };
