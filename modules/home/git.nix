@@ -67,6 +67,18 @@
     };
 
     settings.diff.algorithm = "histogram";
+    settings.checkout.workers = 0;
+    settings.fetch = {
+      parallel = 0;
+      prune = true;
+    }
+    // lib.optionalAttrs host.work {
+      negotiationAlgorithm = "skipping";
+    };
+    settings.status = lib.mkIf host.work {
+      aheadBehind = false;
+    };
+    settings.branch.sort = "-committerdate";
     settings.init.defaultBranch = "main";
     settings.push.autoSetupRemote = true;
     settings.rerere = {
