@@ -21,7 +21,6 @@ if [[ $OSTYPE == darwin* ]]; then
   alias brewu='brew update && brew upgrade --greedy -y'
   alias disablesleep='sudo pmset -a disablesleep 1'
   alias enablesleep='sudo pmset -a disablesleep 0'
-  export OPENROUTER_API_KEY=$(security find-generic-password -a ${USER} -s OPENROUTER_API_KEY -w 2>/dev/null)
 
   write_token() {
     printf "Enter env var name (e.g. FOOBAR_TOKEN): " &&

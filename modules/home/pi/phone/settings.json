@@ -23,7 +23,8 @@
     "-extensions/slack-mcp/index.ts",
     "-extensions/read-aloud/index.ts",
     "-extensions/session-secret-redaction/index.ts",
-    "-extensions/ui-performance.ts"
+    "-extensions/ui-performance.ts",
+    "-extensions/opencode-quota.ts"
   ],
   "defaultProvider": "spotify",
   "defaultModel": "spotify/claude-sonnet-5-5",

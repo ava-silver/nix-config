@@ -23,7 +23,8 @@
     "-extensions/phone-notify.ts",
     "-extensions/read-aloud/index.ts",
     "-extensions/workflows/index.ts",
-    "-extensions/ui-performance.ts"
+    "-extensions/ui-performance.ts",
+    "-extensions/opencode-quota.ts"
   ],
   "skills": [
     "~/.pi/agent/work-skills",
