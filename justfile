@@ -8,16 +8,12 @@ host := if droid == "true" { "phone" } else if user == "ava.silver" { "work" } e
 # nh has no Nix-on-Droid support.
 _switch := if droid == "true" { "nix-on-droid switch --flake .#" + host } else if host == "workspace" { "home-manager switch --flake .#" + host } else if os == "Linux" { "nh os switch -H " + host + " ." } else { "nh darwin switch -H " + host + " ." }
 
-switch: && _hooks _restart-apps
+switch: && _hooks
     {{ _switch }}
 
 # Runs after the switch so prek exists on a fresh machine. --force: see install-hooks in rc.zsh.
 _hooks:
     @[ -e "$(git rev-parse --git-path hooks/pre-commit)" ] || prek install --force
-
-# Raycast keeps a stale index after its cask updates. Relaunch it only if it was running, then send Escape because it launches with the search bar open.
-_restart-apps:
-    @[ "{{ os }}" != Darwin ] || ! pgrep -qx Raycast || { pkill -x Raycast; sleep 1; open -a Raycast; sleep 2; osascript -l JavaScript -e 'ObjC.import("AppKit"); ObjC.import("CoreGraphics"); var pid = $.NSRunningApplication.runningApplicationsWithBundleIdentifier("com.raycast.macos").objectAtIndex(0).processIdentifier; [true, false].forEach(function (down) { $.CGEventPostToPid(pid, $.CGEventCreateKeyboardEvent($(), 53, down)); });'; }
 
 attr := if droid == "true" { "nixOnDroidConfigurations." + host + ".activationPackage" } else if host == "workspace" { "homeConfigurations." + host + ".activationPackage" } else if os == "Linux" { "nixosConfigurations." + host + ".config.system.build.toplevel" } else { "darwinConfigurations." + host + ".system" }
 

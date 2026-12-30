@@ -95,7 +95,7 @@
       "linearmouse"
       "zed"
       "terminal-browser"
-      "raycast"
+      "tinycast"
       "eul"
       "anomalyco/tap/hex"
       "firefox"

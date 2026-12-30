@@ -9,6 +9,7 @@
     ./ghostty
     ./hex
     ./rex
+    ./tinycast
     ./zed
   ];
 
