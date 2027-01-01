@@ -4,6 +4,7 @@
     pkgs.openssh
     pkgs.termux-am
     pkgs.termux-api
+    pkgs.android-tools
     pkgs.jdk17
     pkgs.kotlin
     pkgs.junit_4
