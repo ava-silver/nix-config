@@ -3,7 +3,7 @@ user := `whoami`
 
 droid := path_exists("/data/data/com.termux.nix")
 
-host := if droid == "true" { "phone" } else if user == "ava.silver" { "work" } else if user == "bits" { "workspace" } else if os == "Linux" { `hostname` } else { "slate" }
+host := if droid == "true" { env_var_or_default("NIX_DROID_HOST", "phone") } else if user == "ava.silver" { "work" } else if user == "bits" { "workspace" } else if os == "Linux" { `hostname` } else { "slate" }
 
 # nh has no Nix-on-Droid support.
 _switch := if droid == "true" { "nix-on-droid switch --flake .#" + host } else if host == "workspace" { "home-manager switch --flake .#" + host } else if os == "Linux" { "nh os switch -H " + host + " ." } else { "nh darwin switch -H " + host + " ." }

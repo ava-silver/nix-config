@@ -66,6 +66,7 @@
           user = "ava";
         };
         phone.kind = "droid";
+        tv.kind = "droid";
         # Datadog Workspace (devcontainer from ddoghq/datadog-nix); Home Manager only.
         workspace = {
           kind = "home";
